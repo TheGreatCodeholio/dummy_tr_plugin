@@ -6,9 +6,9 @@
 #include <string>
 #include <vector>
 
-class Random_Note_Plugin : public Plugin_Api {
+class Dummy_Tr_Plugin : public Plugin_Api {
 public:
-  Random_Note_Plugin() = default;
+  Dummy_Tr_Plugin() = default;
 
   int parse_config(json config_data) override {
     enabled_ = config_data.value("enabled", true);
@@ -56,7 +56,7 @@ public:
     BOOST_LOG_TRIVIAL(info)
         << "[" << call_info.short_name << "]\t"
         << call_info.call_num << "C\t"
-        << "random_note_plugin added note: " << note;
+        << "Dummy_Tr_Plugin added note: " << note;
 
     return 0;
   }
@@ -76,8 +76,8 @@ private:
   }
 };
 
-extern "C" boost::shared_ptr<Plugin_Api> create_plugin() {
-  return boost::shared_ptr<Plugin_Api>(new Random_Note_Plugin());
+boost::shared_ptr<Plugin_Api> create_plugin() {
+  return boost::shared_ptr<Plugin_Api>(new Dummy_Tr_Plugin());
 }
 
 BOOST_DLL_ALIAS(create_plugin, create_plugin)
