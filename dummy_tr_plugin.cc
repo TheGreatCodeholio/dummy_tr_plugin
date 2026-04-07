@@ -61,6 +61,10 @@ public:
     return 0;
   }
 
+  static boost::shared_ptr<Dummy_Tr_Plugin> create() {
+    return boost::shared_ptr<Dummy_Tr_Plugin>(new Dummy_Tr_Plugin());
+  }
+
 private:
   bool enabled_ = true;
   std::vector<std::string> messages_;
@@ -76,8 +80,7 @@ private:
   }
 };
 
-boost::shared_ptr<Plugin_Api> create_plugin() {
-  return boost::shared_ptr<Plugin_Api>(new Dummy_Tr_Plugin());
-}
-
-BOOST_DLL_ALIAS(create_plugin, create_plugin)
+BOOST_DLL_ALIAS(
+    Dummy_Tr_Plugin::create,
+    create_plugin
+)
